@@ -87,7 +87,8 @@ On the RTX 3090, KinectFusion runs at 3-4.4 frames/s once the pycuda kernels hav
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2022/repos/huijieZH__ProgressLabeller
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/huijieZH__ProgressLabeller.git
+cd huijieZH__ProgressLabeller
 docker build --progress=plain -f docker/Dockerfile.demo -t osrr/huijiezh__progresslabeller:demo .
 docker run --rm --name osrr_progresslabeller --gpus all -e NVIDIA_DRIVER_CAPABILITIES=all \
   -v /data/ecervera/replication_scratch/huijieZH__ProgressLabeller/cache:/data osrr/huijiezh__progresslabeller:demo
