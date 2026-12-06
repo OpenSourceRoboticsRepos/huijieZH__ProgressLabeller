@@ -4,23 +4,23 @@ year: 2022
 repo: huijieZH__ProgressLabeller
 url: https://github.com/huijieZH/ProgressLabeller
 commit: 4b3d661
-paper: ProgressLabeller: Visual Data Stream Annotation for Training Object-Centric 3D Perception
+paper: "ProgressLabeller: Visual Data Stream Annotation for Training Object-Centric 3D Perception"
 languages: Python (Blender add-on), CUDA (pycuda kernels), C++ (optional pybind11 COLMAP/ORB-SLAM extensions)
 ros: none
 upstream_docker: Dockerfile broken (Miniconda-latest installer needs GLIBC 2.28 on Ubuntu 18.04; Blender mirror ~17 min; cudagl 10.1 base has no nvcc for pycuda and no sm_86 support)
 replication_files: CLAUDE.md, docker/Dockerfile.demo, docker/demo/run_demo.sh, docker/demo/fetch_demo_subset.py, docker/demo/blender_addon_check.py, docker/demo/kf_recon_eval.py, docker/demo/check_export.py
 base_image: nvidia/cuda:11.8.0-devel-ubuntu20.04
-gpu_required: yes
-data: downloaded (subset of the authors' 2.96 GB demo zip read with HTTP range requests: 9 object models, recon/, 150 RGB-D frame pairs, ~290 MB)
+gpu_required: "yes"
+data: "downloaded (subset of the authors' 2.96 GB demo zip read with HTTP range requests: 9 object models, recon/, 150 RGB-D frame pairs, ~290 MB)"
 demo: Blender 2.92 add-on loads the demo workspace (9 transparent objects at the authors' labelled poses, cameras, point cloud); pycuda KinectFusion on 150 frames vs the shipped ORB-SLAM3 trajectory; offline BOP label export (masks, scene_gt) for 50 frames
 run_command: docker build --progress=plain -f docker/Dockerfile.demo -t osrr/huijiezh__progresslabeller:demo . && docker run --rm --name osrr_progresslabeller --gpus all -e NVIDIA_DRIVER_CAPABILITIES=all -v /path/to/cache:/data osrr/huijiezh__progresslabeller:demo
 result: success
-result_detail: Add-on registered in Blender 2.92, 9/9 models + 12 cameras + point cloud loaded; KinectFusion 150 frames on RTX 3090, 0 ICP failures, ATE-RMSE 0.9 cm over 1.10 m vs ORB-SLAM3, 59k fused points; BOP export 50 frames, 450 masks, mean visib_fract 0.85, masks align with the glassware; RESULT: PASS
+result_detail: "Add-on registered in Blender 2.92, 9/9 models + 12 cameras + point cloud loaded; KinectFusion 150 frames on RTX 3090, 0 ICP failures, ATE-RMSE 0.9 cm over 1.10 m vs ORB-SLAM3, 59k fused points; BOP export 50 frames, 450 masks, mean visib_fract 0.85, masks align with the glassware; RESULT: PASS"
 fixes: new image on CUDA 11.8 devel instead of cudagl 10.1 (no nvcc, no sm_86); Blender 2.92 from download.blender.org; CPython 3.7.7 headers copied into Blender's Python; deps pinned to last py3.7 releases (numpy 1.21.6, open3d 0.17, pycuda 2022.1, scikit-image 0.18.3, numba 0.56.4); pyglet<2 (pyglet 2 needs py3.8); PyOpenGL 3.1.7 over pyrender's 3.1.0 pin for EGL; NVIDIA EGL vendor json; SSL_CERT_FILE for Blender's Python; Blender step run in UI mode under Xvfb because the add-on's point-cloud drawing uses the gpu module, which -b disables; range-request fetcher so the 2.96 GB zip is not fully downloaded
 image_size: 10.7 GB
 build_minutes: 12
 work_minutes: 85
-date: 2026-12-04
+date: "2026-12-04"
 ---
 
 ## Summary
